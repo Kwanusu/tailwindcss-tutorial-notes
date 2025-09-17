@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Tailwind Flexbox</title>
+</head>
+<body class="p-6 space-y-6">
+    <!-- Flex Direction Row -->
+    <div class="flex flex-row gap-2 bg-gray-100 p-2">
+        Flex Direction Row
+    </div>
+
+    <!-- Flex Wrap Example -->
+    <div class="flex flex-wrap bg-blue-100 p-2">
+        Flex Wrap
+    </div>
+
+    <!-- Flex Grow, Shrink, Order Example -->
+    <div class="flex gap-2">
+        <div class="flex-1 bg-red-200">
+            <!-- Takes up remaining space -->
+            Flex 1
+        </div>
+        <div class="flex-grow bg-green-200">
+            <!-- Grows as needed -->
+            Flex Grow
+        </div>
+        <div class="flex-shrink bg-yellow-200">
+            <!-- Shrinks as needed -->
+            Flex Shrink
+        </div>
+        <div class="order-last bg-purple-200">
+            <!-- Appears last in flex order -->
+            Order Last
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light/Dark Mode</title>
+
+  <!-- Tailwind config must be defined BEFORE Tailwind loads -->
+  <script type="text/tailwindcss">
+    tailwind.config = {
+      darkMode: "class",
+    }
+  </script>
+
+  <!-- Load Tailwind -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+  <div class="p-4 bg-gray-100 dark:bg-gray-800 rounded-md shadow-md">
+    <h1 class="text-xl font-bold text-gray-900 dark:text-white">Welcome!</h1>
+    <p class="mt-2 text-gray-700 dark:text-gray-300">
+      This content changes based on the theme.
+    </p>
+    <button id="darkModeToggle"
+      class="p-3 cursor-pointer bg-gray-300 dark:bg-gray-700 text-black dark:text-white rounded-md">
+      Toggle Dark Mode
+    </button>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("darkModeToggle");
+    toggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+  </script>
+</body>
+</html>

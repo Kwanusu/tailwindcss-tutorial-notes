@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwindcss Layout</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-6 space-y-6">   
+    <!-- Absolute positioned box with high z-index -->
+    <div class="absolute top-0 right-0 z-50 bg-purple-200 p-4 mt-4">
+        This should appear on top if overlapped
+    </div>
+    <!-- Centered container -->
+    <div class="mx-auto container bg-gray-200 p-4">
+        Container
+    </div> 
+    <!-- Box with border and padding -->
+    <div class="border-box p-4 border-4 border-blue-500">
+        Box sizing
+    </div>
+    <!-- Inline display demo -->
+    <div class="inline bg-green-200">
+        Display(Inline)
+    </div>
+    <!-- Float right demo -->
+    <div class="float-right bg-red-200 w-32">
+        Float
+    </div>
+    <!-- Image with object-cover -->
+    <div>
+        <img src="pexels-pixabay-270404.jpg" alt="code" class="object-cover h-20 w-20">
+    </div>
+    <!-- Flexbox layout with scrollable area and image -->
+    <div class="flex">
+        <!-- Scrollable div with overscroll containment -->
+        <div class="overscroll-contain overflow-y-scroll h-20 w-80 border border-gray-400"></div>
+            <p>Scroll behavior demo</p>
+            <p>Scroll behavior demo</p>
+            <p>Scroll behavior demo</p>
+            <p>Scroll behavior demo</p>
+            <p>Scroll behavior demo</p>
+            <p>Scroll behavior demo</p>
+            <p>Scroll behavior demo</p>
+            <p>Scroll behavior demo</p>
+            <p>Scroll behavior demo</p>
+            <p>Scroll behavior demo</p>
+            <p>Scroll behavior demo</p>
+        </div>
+        <!-- Image next to scrollable area -->
+        <div>
+            <img src="pexels-pixabay-270404.jpg" alt="code" class="object-cover h-20 w-20">
+        </div>
+    </div>
+    <!-- Relative container with absolutely positioned child -->
+    <div class="relative h-20 border border-gray-400 mt-4">
+        <div class="absolute top-0 right-0 bg-pink-400 px-2 py-1">position absolute</div>
+        <p class="p-2">Relative position</p>
+    </div>
+    <!-- Invisible element -->
+    <div class="invisible bg-yellow-200 p-2 mt-4">
+        Invisible Data
+    </div>
+</body>
+</html>

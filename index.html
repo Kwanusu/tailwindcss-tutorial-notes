@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPA with TailwindCSS</title>
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for navbar toggle -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Font Awesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body class="font-sans text-gray-800 scroll-smooth">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 w-full bg-black shadow z-50" x-data="{ open: false }">
+        <nav class="container mx-auto flex justify-between items-center py-4 px-6">
+            <!-- Logo -->
+            <a href="#home" class="text-2xl font-bold text-red-600">MyBrand</a>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-6">
+                <li><a href="#home" class="text-white hover:text-red-600">Home</a></li>
+                <li><a href="#about" class="text-white hover:text-red-600">About</a></li>
+                <li><a href="#services" class="text-white hover:text-red-600">Services</a></li>
+                <li><a href="#contact" class="text-white hover:text-red-600">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Hamburger -->
+            <button @click="open = !open" class="md:hidden text-gray-700 focus:outline-none">
+                <!-- Hamburger icon when closed -->
+                <i class="fas fa-bars fa-lg" x-show="!open"></i>
+                <!-- Close icon when open -->
+                <i class="fas fa-times fa-lg" x-show="open"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Dropdown -->
+        <div x-show="open" class="md:hidden bg-white shadow-lg">
+            <ul class="flex flex-col space-y-4 py-4 px-6">
+                <li><a @click="open=false" href="#home" class="text-white hover:text-red-600">Home</a></li>
+                <li><a @click="open=false" href="#about" class="text-white hover:text-red-600">About</a></li>
+                <li><a @click="open=false" href="#services" class="text-white hover:text-red-600">Services</a></li>
+                <li><a @click="open=false" href="#contact" class="text-white hover:text-red-600">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="h-screen flex items-center justify-center bg-gradient-to-r from-red-500 to-indigo-600 text-white">
+        <div class="text-center px-6">
+            <h1 class="text-5xl font-extrabold mb-4">Welcome to <span>MyBrand</span></h1>
+            <p class="text-xl mb-6">A modern single-page website built with TailwindCSS</p>
+            <a href="#about" class="bg-white text-red-600 px-6 py-3 rounded-lg shadow hover:bg-gray-100">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="min-h-screen py-20 bg-gray-100 flex items-center">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6">About Us</h2>
+            <p class="max-w-2xl mx-auto text-lg text-gray-600">
+                We are a creative team dedicated to building responsive and modern web applications. 
+                This SPA demonstrates Tailwind's power for layout and design.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="min-h-screen py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">Our Services</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="p-6 bg-gray-50 rounded-lg shadow hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-4">Web Design</h3>
+                    <p>Beautiful and responsive website designs tailored to your needs.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="p-6 bg-gray-50 rounded-lg shadow hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-4">Development</h3>
+                    <p>Full-stack development with modern technologies and best practices.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="p-6 bg-gray-50 rounded-lg shadow hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-4">SEO & Marketing</h3>
+                    <p>Optimize your site for visibility and growth in search rankings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="min-h-screen py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">Contact Us</h2>
+            <!-- Contact Form -->
+            <form class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow space-y-4">
+                <input type="text" placeholder="Your Name" class="w-full p-3 border rounded-lg" required>
+                <input type="email" placeholder="Your Email" class="w-full p-3 border rounded-lg" required>
+                <textarea placeholder="Your Message" rows="4" class="w-full p-3 border rounded-lg" required></textarea>
+                <button type="submit" class="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-10 shadow-inner">
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8 text-center md:text-left">
+            
+            <!-- Brand Info -->
+            <div>
+                <h3 class="text-2xl font-bold text-red-600 mb-4">MyBrand</h3>
+                <p class="text-white">Building modern single-page apps with style and performance.</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="font-semibold text-white mb-4 text-center">Quick Links</h4>
+                <ul class="space-y-2 text-center">
+                    <li><a href="#home" class="text-white hover:text-red-400">Home</a></li>
+                    <li><a href="#about" class="text-white hover:text-red-400">About</a></li>
+                    <li><a href="#services" class="text-white hover:text-red-400">Services</a></li>
+                    <li><a href="#contact" class="text-white hover:text-red-400">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Links -->
+            <div>
+                <h4 class="font-semibold text-white mb-4">Follow Us</h4>
+                <div class="flex justify-center md:justify-start space-x-4 text-gray-600">
+                    <a href="#" class="hover:text-red-400"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="hover:text-red-400"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="hover:text-pink-400"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="hover:text-gray-400"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="hover:text-red-400"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="text-center text-white mt-8">
+            &copy; 2025 MySPA. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

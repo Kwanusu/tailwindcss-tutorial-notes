@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Tailwind Alignment</title>
+</head>
+<body class="p-6 space-y-6">
+  <!-- Flexbox: Center content horizontally -->
+  <div class="flex justify-center bg-gray-200 p-2">Justify Content Center</div>
+  
+  <!-- Grid: Align items to the end horizontally -->
+  <div class="grid justify-items-end bg-gray-200">
+    <div>Justify Items End</div>
+  </div>
+  
+  <!-- Grid: Center a single item horizontally -->
+  <div class="grid">
+    <div class="justify-self-center bg-red-200">Justify Self</div>
+  </div>
+  
+  <!-- Grid: Distribute rows vertically with space between -->
+  <div class="grid content-between h-32 bg-blue-100">Align Content</div>
+  
+  <!-- Flexbox: Center items vertically -->
+  <div class="flex items-center h-16 bg-green-100">Align Items</div>
+  
+  <!-- Flexbox: Align a single item to the end vertically -->
+  <div class="flex">
+    <div class="self-end bg-purple-200">Align Self</div>
+  </div>
+  
+  <!-- Grid: Center content both vertically and horizontally -->
+  <div class="grid place-content-center h-16 bg-yellow-100">Place Content</div>
+  
+  <!-- Grid: Center items both vertically and horizontally -->
+  <div class="grid place-items-center h-16 bg-pink-100">Place Items</div>
+  
+  <!-- Grid: Align a single item to the end both vertically and horizontally -->
+  <div class="grid">
+    <div class="place-self-end bg-gray-300">Place Self</div>
+  </div>
+</body>
+</html>
